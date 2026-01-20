@@ -1,0 +1,571 @@
+/* CSS KHUSUS DASHBOARD - index.php */
+:root {
+    --primary: #476eae;
+    --secondary: #6c757d;
+    --accent: #f6ff99;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --warning: #fff3cd;
+    --success: #d4edda;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Layout Dashboard */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dashboard-sidebar {
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    padding: 0;
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-sidebar-header {
+    background: var(--primary);
+    padding: 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+}
+
+.dashboard-sidebar-logo {
+    height: 170px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.dashboard-sidebar-menu {
+    padding: 15px;
+}
+
+.dashboard-nav-link {
+    color: #adb5bd;
+    padding: 12px 15px;
+    margin: 3px 0;
+    border-radius: 6px;
+    transition: all 0.2s;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.dashboard-nav-link:hover {
+    background: rgba(71, 110, 174, 0.2);
+    color: white;
+    transform: translateX(3px);
+}
+
+.dashboard-nav-link.active {
+    background: var(--primary);
+    color: white;
+    transform: translateX(2px);
+}
+
+.dashboard-nav-link i {
+    width: 20px;
+    margin-right: 12px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.dashboard-logout-link {
+    border-top: 1px solid #495057;
+    padding-top: 15px;
+    margin-top: 15px;
+    color: #e74c3c !important;
+    background: rgba(231, 76, 60, 0.08) !important;
+}
+
+.dashboard-logout-link:hover {
+    background: rgba(231, 76, 60, 0.15) !important;
+    color: #e74c3c !important;
+    transform: translateX(3px);
+}
+
+/* Main Content Dashboard */
+.dashboard-main-content {
+    margin-left: 250px;
+    padding: 20px;
+    background: #f8f9fa;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+}
+
+/* Top Navbar Dashboard */
+.dashboard-navbar {
+    background: white;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 12px 20px;
+}
+
+.dashboard-navbar .nav-link {
+    color: var(--dark);
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.dashboard-navbar .nav-link:hover {
+    background: var(--light);
+    transform: none;
+}
+
+/* Statistics Cards - Khusus Dashboard */
+.dashboard-stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s;
+    border-left: 4px solid var(--primary);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.dashboard-stat-label {
+    color: var(--secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.dashboard-stat-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    opacity: 0.1;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+/* Table Card Dashboard */
+.dashboard-table-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    height: 100%;
+    border: none;
+}
+
+.dashboard-table-card .card-header {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 15px 20px;
+    font-size: 0.9rem;
+}
+
+.dashboard-table-card .card-body {
+    padding: 15px;
+}
+
+.dashboard-table-card .table {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+.dashboard-table-card .table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--dark);
+    padding: 12px 10px;
+    background: var(--light);
+    font-size: 0.85rem;
+}
+
+.dashboard-table-card .table td {
+    padding: 10px;
+    vertical-align: middle;
+    font-size: 0.85rem;
+}
+
+/* Quick Actions Buttons Dashboard */
+.dashboard-quick-btn {
+    border: none;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    font-size: 0.85rem;
+    padding: 12px;
+    height: 100%;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.dashboard-quick-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dashboard-quick-btn i {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+/* Button Colors dengan Warna Baru */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: #3a5a8c;
+    border-color: #3a5a8c;
+}
+
+.btn-warning {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #333;
+}
+
+.btn-warning:hover {
+    background-color: #e6ff66;
+    border-color: #e6ff66;
+    color: #333;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+/* Badge Colors */
+.badge.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--accent) !important;
+    color: #333 !important;
+}
+
+/* Status Badges */
+.status-available {
+    background: var(--success);
+    color: #155724;
+}
+
+.status-borrowed {
+    background: var(--warning);
+    color: #856404;
+}
+
+.status-dipinjam {
+    background: var(--accent);
+    color: #333;
+    font-weight: 600;
+}
+
+.status-dikembalikan {
+    background: var(--success);
+    color: #155724;
+}
+
+/* Page Header Dashboard */
+.dashboard-page-header {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Alert Colors */
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: var(--accent);
+    border-color: #ffeaa7;
+    color: #856404;
+}
+
+/* Progress Bars */
+.progress {
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background-color: var(--primary);
+}
+
+/* Custom Background Colors */
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.bg-warning {
+    background-color: var(--accent) !important;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-warning {
+    color: #333 !important;
+}
+
+/* Border Colors */
+.border-primary {
+    border-color: var(--primary) !important;
+}
+
+.border-warning {
+    border-color: var(--accent) !important;
+}
+
+/* Responsive Design Dashboard */
+@media (max-width: 768px) {
+    .dashboard-sidebar {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        z-index: 1050;
+        transition: left 0.3s;
+    }
+    
+    .dashboard-sidebar.show {
+        left: 0;
+    }
+    
+    .dashboard-sidebar-logo {
+        height: 50px;
+    }
+    
+    .dashboard-sidebar-header {
+        min-height: 70px;
+        height: 70px;
+    }
+    
+    .dashboard-main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+        padding-top: 70px;
+    }
+    
+    .dashboard-stat-number {
+        font-size: 1.5rem;
+    }
+    
+    .dashboard-stat-icon {
+        font-size: 1.8rem;
+    }
+    
+    .dashboard-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1040;
+        margin-bottom: 0;
+        border-radius: 0;
+        padding: 10px 15px;
+    }
+    
+    .dashboard-page-header {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-sidebar-logo {
+        height: 45px;
+    }
+    
+    .dashboard-sidebar-header {
+        min-height: 60px;
+        height: 60px;
+    }
+    
+    .dashboard-stat-card {
+        padding: 15px;
+    }
+    
+    .dashboard-stat-number {
+        font-size: 1.3rem;
+    }
+    
+    .dashboard-table-card .card-body {
+        padding: 12px;
+    }
+    
+    .dashboard-sidebar-menu {
+        padding: 12px;
+    }
+    
+    .dashboard-main-content {
+        padding: 10px;
+        padding-top: 60px;
+    }
+    
+    .dashboard-quick-btn {
+        min-height: 70px;
+        padding: 10px;
+    }
+    
+    .dashboard-quick-btn i {
+        font-size: 1.3rem;
+    }
+}
+
+/* Animation untuk dashboard */
+@keyframes dashboardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-stat-card,
+.dashboard-table-card {
+    animation: dashboardSlideIn 0.3s ease-out;
+}
+
+/* Book cover styles */
+.book-cover-small {
+    width: 35px;
+    height: 45px;
+    object-fit: cover;
+    background: white;
+    border-radius: 3px;
+    padding: 1px;
+    border: 1px solid #dee2e6;
+}
+
+.book-cover-thumb {
+    width: 50px;
+    height: 65px;
+    object-fit: cover;
+    background: white;
+    border-radius: 5px;
+    padding: 2px;
+    border: 1px solid #dee2e6;
+}
+
+/* Untuk modal detail */
+.book-cover-medium {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    background: white;
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid #dee2e6;
+}
+
+/* Gradient Background dengan Warna Baru */
+.gradient-primary {
+    background: linear-gradient(135deg, var(--primary), #3a5a8c);
+}
+
+.gradient-warning {
+    background: linear-gradient(135deg, var(--accent), #e6ff66);
+}
+
+/* Hover Effects dengan Warna Baru */
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-warning {
+    color: #333;
+    border-color: var(--accent);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #333;
+}
+.badge-terlambat {
+    background-color: #dc3545 !important;
+    color: white;
+}
+.badge-dipinjam {
+    background-color: #ffc107 !important;
+    color: black;
+}
+.badge-dikembalikan {
+    background-color: #198754 !important;
+    color: white;
+}

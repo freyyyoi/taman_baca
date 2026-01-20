@@ -1,0 +1,232 @@
+
+:root {
+    --primary: #1055C9;
+    --secondary: #6c757d;
+    --accent: #ffd300;
+    --light: #f8f9fa;
+    --dark: #343a40;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--primary), #3a5a8c);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    border: 3px solid var(--accent);
+    width: 100%;
+    max-width: 450px; /* Lebar diperkecil untuk bentuk kotak */
+    margin: 0 auto;
+}
+
+.login-header {
+    background: var(--primary);
+    color: white;
+    padding: 40px 30px 30px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-header::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -15%;
+    width: 150px;
+    height: 150px;
+    background: #05339C;
+    border-radius: 50%;
+    opacity: 0.15;
+}
+
+.login-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 120px;
+    height: 120px;
+    background: #05339C;
+    border-radius: 50%;
+    opacity: 0.1;
+}
+
+.login-header img {
+    height: 200px; /* Logo diperbesar */
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-header h3 {
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+.login-header p {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+.login-body {
+    padding: 40px 35px 35px 35px;
+}
+
+.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(71, 110, 174, 0.25);
+}
+
+.input-group-text {
+    background: var(--light);
+    border: 2px solid #e9ecef;
+    border-right: none;
+    color: var(--primary);
+    border-radius: 10px 0 0 10px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    padding: 14px 30px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background: #05339C;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(71, 110, 174, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.btn-outline-primary:hover {
+    background: #05339C;
+    border-color: var(--primary);
+    color: white;
+}
+
+.alert-danger {
+    border-left: 4px solid #dc3545;
+    background: #f8d7da;
+    color: #721c24;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.back-to-home {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.back-to-home:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-3px);
+}
+
+.text-muted {
+    color: var(--secondary) !important;
+}
+
+.login-info {
+    background: var(--light);
+    border-radius: 10px;
+    padding: 12px 15px;
+    border-left: 4px solid var(--accent);
+    margin-top: 20px;
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 576px) {
+    .login-container {
+        max-width: 400px;
+        border-radius: 15px;
+    }
+    
+    .login-header {
+        padding: 35px 25px 25px 25px;
+    }
+    
+    .login-header img {
+        height: 150px;
+        margin-bottom: 15px;
+    }
+    
+    .login-header h3 {
+        font-size: 1.6rem;
+    }
+    
+    .login-header p {
+        font-size: 1rem;
+    }
+    
+    .login-body {
+        padding: 30px 25px 25px 25px;
+    }
+    
+    .back-to-home {
+        top: 15px;
+        left: 15px;
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .login-container {
+        max-width: 350px;
+    }
+    
+    .login-header img {
+        height: 130px;
+    }
+    
+    .login-body {
+        padding: 25px 20px 20px 20px;
+    }
+}

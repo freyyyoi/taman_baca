@@ -1,0 +1,480 @@
+
+        :root {
+            --primary: #ffd300;
+            --secondary: #1055C9;
+            --accent: #a3c6ffff;
+            --light: #ffffff;
+            --dark: #343a40 ;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+        }
+
+        /* PERBAIKAN: Navbar yang sudah diperbaiki untuk mobile */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0 1rem;
+            height: 90px;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .navbar-brand img {
+            height: 120px;
+            max-height: 100%;
+            object-fit: contain;
+            margin-right: 15px;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0 10px;
+            padding: 12px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #05339C;
+            color: white !important;
+        }
+
+        .search-box {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            padding: 12px 20px;
+            width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            order: 2;
+            font-size: 15px;
+            color: var(--dark);
+        }
+
+        .search-box input::placeholder {
+            color: #6c757d;
+        }
+
+        .search-box i {
+            order: 1;
+            color: var(--secondary);
+            font-size: 16px;
+        }
+
+        /* PERBAIKAN: Navbar Toggler untuk Mobile */
+        .navbar-toggler {
+            border: 2px solid var(--secondary);
+            padding: 8px 10px;
+            background: white;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.3rem rgba(71, 110, 174, 0.5);
+            outline: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2871, 110, 174, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            width: 1.5em;
+            height: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        /* PERBAIKAN: Mobile menu styling */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                margin-top: 15px;
+                border: 3px solid var(--primary);
+                position: absolute;
+                top: 100%;
+                left: 15px;
+                right: 15px;
+                z-index: 1001;
+            }
+            
+            .navbar-collapse.show {
+                display: block !important;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            
+            .nav-link {
+                margin: 8px 0;
+                padding: 15px 20px;
+                border-radius: 8px;
+                text-align: center;
+                font-size: 16px;
+                font-weight: 600;
+                border: 2px solid transparent;
+            }
+            
+            .nav-link:hover,
+            .nav-link.active {
+                background: var(--secondary);
+                color: var(--dark);
+                border-color: var(--primary);
+            }
+            
+            .search-box {
+                width: 100%;
+                margin: 15px 0;
+                order: 2;
+            }
+            
+            .ms-3 {
+                margin-left: 0 !important;
+                margin-top: 15px;
+                order: 3;
+                text-align: center;
+            }
+            
+            .ms-3 .btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -5%;
+            width: 150px;
+            height: 150px;
+            background: #05339C;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .page-header h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            color: var(--light);
+        }
+
+        .breadcrumb {
+            background: transparent;
+            justify-content: center;
+        }
+
+        .breadcrumb-item a {
+            color: var(--light);
+            text-decoration: none;
+            
+        }
+
+        .breadcrumb-item.active {
+            color: var(--light);
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: var(--light);
+            opacity: 0.8;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: -30px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid var(--primary);
+        }
+
+        .form-icon {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-icon i {
+            font-size: 4rem;
+            color: var(--dark);
+            background: var(--primary);
+            padding: 20px;
+            border-radius: 50%;
+            border: 3px solid var(--secondary);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+            border: 2px solid var(--primary);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            background: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            border: 2px solid var(--primary);
+        }
+
+        .contact-text h5 {
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-text p {
+            margin: 0;
+            color: var(--dark);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Form Styles */
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+            color: var(--dark);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(255, 211, 0, 0.25);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 0.2rem rgba(71, 110, 174, 0.25);
+        }
+
+        .form-check-label {
+            color: var(--dark);
+        }
+
+        .btn-primary {
+            background: #05339C;
+            border: none;
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #05339C;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(71, 110, 174, 0.3);
+            color: white;
+        }
+
+        .btn-outline-primary {
+            color: var(--dark);
+            border-color: var(--secondary);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+        }
+
+        /* Alert Styles */
+        .alert-success {
+            border-left: 4px solid var(--secondary);
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-danger {
+            border-left: 4px solid #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer h5 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            border-top: 1px solid #495057;
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+            color: #adb5bd;
+        }
+
+        /* Why Section */
+        .list-unstyled li {
+            padding: 5px 0;
+            color: var(--dark);
+        }
+
+        .text-success {
+            color: var(--secondary) !important;
+        }
+
+        .text-muted {
+            color: #6c757d !important;
+        }
+
+        h2,
+        h4,
+        h5,
+        h6 {
+            color: var(--dark);
+        }
+
+        /* PERBAIKAN: Responsive untuk mobile */
+        @media (max-width: 768px) {
+            .navbar {
+                height: 80px;
+            }
+
+            .navbar-brand img {
+                height: 80px;
+                margin-right: 10px;
+            }
+
+            .search-box {
+                width: 100%;
+                margin: 15px 0;
+            }
+
+            .form-section {
+                padding: 30px 20px;
+            }
+
+            .form-icon i {
+                font-size: 3rem;
+                padding: 15px;
+            }
+
+            .page-header {
+                padding: 60px 0 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar {
+                height: 70px;
+            }
+
+            .navbar-brand img {
+                height: 70px;
+                margin-right: 8px;
+            }
+
+            .search-box {
+                width: 100%;
+                padding: 8px 12px;
+            }
+
+            .form-section {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                padding: 50px 0 25px;
+            }
+
+            .contact-info {
+                padding: 20px;
+                margin-top: 30px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .navbar-brand img {
+                height: 250px;
+            }
+
+            .navbar {
+                height: 100px;
+            }
+        }

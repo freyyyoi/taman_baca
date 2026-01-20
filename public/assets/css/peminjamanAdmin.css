@@ -1,0 +1,205 @@
+.badge-terlambat {
+    background-color: #dc3545 !important;
+    color: white;
+}
+.badge-dipinjam {
+    background-color: #ffc107 !important;
+    color: black;
+}
+.badge-dikembalikan {
+    background-color: #198754 !important;
+    color: white;
+}
+.is-valid {
+    border-color: #198754;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(.375em + .1875rem) center;
+    background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+}
+.is-invalid {
+    border-color: #dc3545;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(.375em + .1875rem) center;
+    background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+}
+
+/* FIX untuk scroll horizontal */
+.dashboard-table-card {
+    width: 100%;
+    overflow: hidden;
+}
+
+.table-responsive {
+   width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+}
+
+.table-responsive .table {
+    min-width: 1500px; /* Sesuaikan lebar ini sesuai kebutuhan total kolom */
+    margin-bottom: 0;
+}
+
+/* Optimasi ukuran kolom */
+.table th:nth-child(1), /* # */
+.table td:nth-child(1) {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+}
+
+.table th:nth-child(2), /* Buku */
+.table td:nth-child(2) {
+    width: 180px;
+    min-width: 180px;
+}
+
+.table th:nth-child(3), /* Peminjam */
+.table td:nth-child(3) {
+    width: 120px;
+    min-width: 120px;
+}
+
+.table th:nth-child(4), /* No Telp */
+.table td:nth-child(4) {
+    width: 100px;
+    min-width: 100px;
+}
+
+.table th:nth-child(5), /* Jenis Kelamin */
+.table td:nth-child(5) {
+    width: 90px;
+    min-width: 90px;
+}
+
+.table th:nth-child(6), /* Alamat */
+.table td:nth-child(6) {
+    width: 150px;
+    min-width: 150px;
+}
+
+.table th:nth-child(7), /* Jumlah Pinjam */
+.table td:nth-child(7) {
+    width: 80px;
+    min-width: 80px;
+}
+
+.table th:nth-child(8), /* Tanggal Pinjam */
+.table td:nth-child(8) {
+    width: 90px;
+    min-width: 90px;
+}
+
+.table th:nth-child(9), /* Batas Kembali */
+.table td:nth-child(9) {
+    width: 90px;
+    min-width: 90px;
+}
+
+.table th:nth-child(10), /* Tanggal Kembali */
+.table td:nth-child(10) {
+    width: 90px;
+    min-width: 90px;
+}
+
+.table th:nth-child(11), /* Status */
+.table td:nth-child(11) {
+    width: 100px;
+    min-width: 100px;
+}
+
+.table th:nth-child(12), /* Sisa Denda */
+.table td:nth-child(12) {
+    width: 100px;
+    min-width: 100px;
+}
+
+.table th:nth-child(13), /* Total Denda */
+.table td:nth-child(13) {
+    width: 100px;
+    min-width: 100px;
+}
+
+.table th:nth-child(14), /* Sudah Bayar */
+.table td:nth-child(14) {
+    width: 100px;
+    min-width: 100px;
+}
+
+.table th:nth-child(15), /* Aksi */
+.table td:nth-child(15) {
+    width: 150px;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .dashboard-main-content {
+        padding: 10px;
+    }
+    
+    .table th:nth-child(6), /* Alamat - hide on smaller screens */
+    .table td:nth-child(6) {
+        display: none;
+    }
+}
+
+@media (max-width: 992px) {
+    .table th:nth-child(4), /* No Telp - hide */
+    .table td:nth-child(4),
+    .table th:nth-child(10), /* Tanggal Kembali - hide */
+    .table td:nth-child(10) {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .table th:nth-child(5), /* Jenis Kelamin - hide */
+    .table td:nth-child(5),
+    .table th:nth-child(7), /* Jumlah Pinjam - hide */
+    .table td:nth-child(7),
+    .table th:nth-child(13), /* Total Denda - hide */
+    .table td:nth-child(13) {
+        display: none;
+    }
+    
+    .table th:nth-child(2), /* Buku - reduce width */
+    .table td:nth-child(2) {
+        width: 150px;
+        min-width: 150px;
+    }
+    
+    .btn-group-sm {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .btn-group-sm .btn {
+        margin: 2px;
+        padding: 3px 6px;
+        font-size: 12px;
+    }
+}
+
+/* Style untuk scrollbar */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

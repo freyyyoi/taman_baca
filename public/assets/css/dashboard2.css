@@ -1,0 +1,195 @@
+
+:root {
+    --primary: #2c5aa0;
+    --secondary: #2c5aa0;
+    --accent: #2c5aa0;
+    --text-dark: #000000;
+}
+
+body {
+    color: var(--text-dark);
+}
+
+.btn-outline-primary {
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+}
+
+.btn-warning {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.btn-warning:hover {
+    background-color: #e6ff66;
+    border-color: #e6ff66;
+    color: var(--text-dark);
+    transform: translateY(-1px);
+}
+
+.border-bottom {
+    border-bottom-color: var(--secondary) !important;
+}
+
+/* Stat card hover effects */
+.dashboard-stat-card:hover .dashboard-stat-number {
+    color: var(--secondary);
+}
+
+/* Quick action buttons */
+.quick-action-btn {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 10px;
+    padding: 20px 15px;
+    text-decoration: none;
+    display: block;
+    height: 100%;
+    min-height: 120px;
+    color: white;
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary), #05339C);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #05339C, var(--secondary));
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--primary), #e6ff66);
+    border: none;
+    color: var(--text-dark);
+}
+
+/* Badge styling */
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--secondary), #3a5a8c) !important;
+    color: white;
+}
+
+/* Table header */
+.dashboard-table-card .card-header {
+    background: linear-gradient(135deg, var(--secondary), #05339C);
+    color: white;
+}
+
+/* Hover effects for table rows */
+.table-hover tbody tr:hover {
+    background-color: rgba(71, 110, 174, 0.05);
+}
+
+/* Dashboard title */
+.h2 {
+    color: var(--text-dark) !important;
+}
+
+/* Stat icons */
+.dashboard-stat-icon {
+    color: var(--secondary);
+    font-size: 2.5rem;
+}
+
+/* Stat cards text */
+.dashboard-stat-number {
+    color: var(--text-dark);
+}
+
+.dashboard-stat-label {
+    color: var(--text-dark);
+}
+
+/* Table text */
+.table {
+    color: var(--text-dark);
+}
+
+.table th {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.table td {
+    color: var(--text-dark);
+}
+
+/* Navbar text */
+.navbar .nav-link {
+    color: var(--text-dark);
+}
+
+.navbar .dropdown-menu {
+    color: var(--text-dark);
+}
+
+.navbar .dropdown-item {
+    color: var(--text-dark);
+}
+
+/* Card body text */
+.card-body {
+    color: var(--text-dark);
+}
+
+/* Text muted */
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Button group text */
+.btn-group .btn {
+    color: var(--text-dark);
+}
+
+/* Dropdown text */
+.dropdown-menu {
+    color: var(--text-dark);
+}
+
+.dropdown-item {
+    color: var(--text-dark);
+}
+
+.dropdown-item:hover {
+    color: var(--text-dark);
+    background-color: #f8f9fa;
+}
+
+/* PERBAIKAN: Style untuk ketersediaan buku */
+.availability-low {
+    color: #dc3545 !important;
+}
+
+.availability-medium {
+    color: #ffc107 !important;
+}
+
+.availability-high {
+    color: #28a745 !important;
+}

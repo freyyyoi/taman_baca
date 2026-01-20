@@ -1,0 +1,364 @@
+:root {
+    --primary: #2c5aa0;
+    --secondary: #6c757d;
+    --accent: #e74c3c;
+    --light: #f8f9fa;
+    --dark: #343a40;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    /* Hapus height dan overflow hidden */
+}
+
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+    /* Hapus height: 100vh */
+}
+
+.sidebar {
+    background: var(--dark);
+    color: white;
+    min-height: 100vh; /* Kembali ke min-height */
+    padding: 0;
+    transition: all 0.3s;
+    width: 250px;
+    flex-shrink: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    left: 0;
+    top: 0;
+    /* Hapus bottom: 0 dan height */
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    background: var(--primary);
+    padding: 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+}
+
+.sidebar-logo {
+    height: 170px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.sidebar-menu {
+    padding: 15px;
+    /* Hapus height calculation dan flex-grow */
+}
+
+/* Scrollbar styling untuk sidebar */
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+.nav-link {
+    color: #adb5bd;
+    padding: 12px 15px;
+    margin: 3px 0;
+    border-radius: 6px;
+    transition: all 0.2s;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.nav-link:hover {
+    background: rgba(44, 90, 160, 0.2);
+    color: white;
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: white;
+    transform: translateX(2px);
+}
+
+.nav-link i {
+    width: 20px;
+    margin-right: 12px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.logout-link {
+    border-top: 1px solid #495057;
+    padding-top: 15px;
+    margin-top: 15px;
+    color: #e74c3c !important;
+    background: rgba(231, 76, 60, 0.08) !important;
+}
+
+.logout-link:hover {
+    background: rgba(231, 76, 60, 0.15) !important;
+    color: #e74c3c !important;
+    transform: translateX(3px);
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    background: #f8f9fa;
+    margin-left: 250px; /* Offset untuk sidebar fixed */
+    width: calc(100% - 250px);
+    /* Hapus height dan overflow-y */
+}
+
+.navbar-custom {
+    background: white;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 12px 20px;
+}
+
+.navbar-custom .nav-link {
+    color: var(--dark);
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.navbar-custom .nav-link:hover {
+    background: var(--light);
+    transform: none;
+}
+
+/* Statistics Cards */
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s;
+    border-left: 4px solid var(--primary);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: var(--secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    opacity: 0.1;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.table-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    height: 100%;
+    border: none;
+}
+
+.table-card .card-header {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 15px 20px;
+    font-size: 0.9rem;
+}
+
+.table-card .card-body {
+    padding: 15px;
+}
+
+.table-card .table {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+.table-card .table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--dark);
+    padding: 12px 10px;
+    background: var(--light);
+    font-size: 0.85rem;
+}
+
+.table-card .table td {
+    padding: 10px;
+    vertical-align: middle;
+    font-size: 0.85rem;
+}
+
+.action-buttons .btn {
+    padding: 4px 8px;
+    margin: 1px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+}
+
+/* Quick Actions Buttons */
+.btn-primary, .btn-success, .btn-warning, .btn-info {
+    border: none;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    font-size: 0.85rem;
+    padding: 8px 12px;
+}
+
+.btn-primary:hover, .btn-success:hover, .btn-warning:hover, .btn-info:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        min-height: auto;
+        width: 240px;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        z-index: 1050;
+        transition: left 0.3s;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .sidebar-logo {
+        height: 50px;
+    }
+    
+    .sidebar-header {
+        min-height: 70px;
+        height: 70px;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding-top: 60px;
+        width: 100%;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    .stat-icon {
+        font-size: 1.8rem;
+    }
+    
+    .navbar-custom {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1040;
+        margin-bottom: 0;
+        border-radius: 0;
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar-logo {
+        height: 45px;
+    }
+    
+    .sidebar-header {
+        min-height: 60px;
+        height: 60px;
+    }
+    
+    .stat-card {
+        padding: 15px;
+    }
+    
+    .stat-number {
+        font-size: 1.3rem;
+    }
+    
+    .table-card .card-body {
+        padding: 12px;
+    }
+    
+    .sidebar-menu {
+        padding: 12px;
+    }
+}
+
+/* Animation for sidebar links */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.nav-link {
+    animation: slideIn 0.2s ease-out;
+}
