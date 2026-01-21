@@ -76,6 +76,21 @@ function showDetail(data) {
         }
     }
 
+    let peminjamInfo = `
+        <tr><td><strong>Nama</strong></td><td>${data.nama_user}</td></tr>
+        <tr><td><strong>Telepon</strong></td><td>${data.no_telp}</td></tr>
+        <tr><td><strong>Jenis Kelamin</strong></td><td>${data.jenis_kelamin}</td></tr>
+    `;
+
+    if (data.id_siswa) {
+        peminjamInfo = `
+            <tr><td><strong>Peminjam</strong></td><td><span class="badge bg-success small">SISWA</span></td></tr>
+            <tr><td><strong>Nama</strong></td><td>${data.nama_siswa || data.nama_user}</td></tr>
+            <tr><td><strong>NISN</strong></td><td>${data.nisn || '-'}</td></tr>
+            <tr><td><strong>Jenis Kelamin</strong></td><td>${data.jenis_kelamin}</td></tr>
+        `;
+    }
+
     detailContent.innerHTML = `
         <div class="row">
             <div class="col-md-6">
@@ -93,9 +108,7 @@ function showDetail(data) {
             <div class="col-md-6">
                 <h6>Data Peminjam</h6>
                 <table class="table table-sm">
-                    <tr><td><strong>Nama</strong></td><td>${data.nama_user}</td></tr>
-                    <tr><td><strong>Telepon</strong></td><td>${data.no_telp}</td></tr>
-                    <tr><td><strong>Jenis Kelamin</strong></td><td>${data.jenis_kelamin}</td></tr>
+                    ${peminjamInfo}
                 </table>
             </div>
         </div>

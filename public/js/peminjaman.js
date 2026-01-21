@@ -1,4 +1,113 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // ===== VARIABLES & INITIALIZATION =====
+    let tomSelectSiswa = null;
+    
+    // ===== MODE TOGGLE: TAMU vs SISWA =====
+    const tipeTamu = document.getElementById('tipe_tamu');
+    const tipeSiswa = document.getElementById('tipe_siswa');
+    const formTamu = document.getElementById('form-tamu');
+    const formSiswa = document.getElementById('form-siswa');
+    
+    // Toggle form visibility based on selected mode
+    function toggleMode() {
+        const isTamu = tipeTamu.checked;
+        
+        if (isTamu) {
+            formTamu.style.display = 'block';
+            formSiswa.style.display = 'none';
+            
+            // Enable tamu fields, disable siswa fields
+            setFieldsRequired(formTamu, true);
+            setFieldsRequired(formSiswa, false);
+            
+            // Clear siswa selection
+            if (tomSelectSiswa) {
+                tomSelectSiswa.clear();
+            } else {
+                document.getElementById('select_siswa').value = '';
+            }
+            document.getElementById('siswa-info').style.display = 'none';
+        } else {
+            formTamu.style.display = 'none';
+            formSiswa.style.display = 'block';
+            
+            // Enable siswa fields, disable tamu fields
+            setFieldsRequired(formTamu, false);
+            setFieldsRequired(formSiswa, true);
+        }
+    }
+    
+    // Set required attribute for form fields
+    function setFieldsRequired(container, isRequired) {
+        const inputs = container.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            if (isRequired) {
+                input.setAttribute('required', 'required');
+            } else {
+                input.removeAttribute('required');
+            }
+        });
+    }
+    
+    // Event listeners for mode toggle
+    if (tipeTamu && tipeSiswa) {
+        tipeTamu.addEventListener('change', toggleMode);
+        tipeSiswa.addEventListener('change', toggleMode);
+        
+        // Initialize on page load
+        toggleMode();
+    }
+    
+    // ===== SISWA SELECTION & SEARCH =====
+    const selectSiswa = document.getElementById('select_siswa');
+    const siswaInfo = document.getElementById('siswa-info');
+
+    if (selectSiswa) {
+        // Initialize Tom Select for searching
+        tomSelectSiswa = new TomSelect(selectSiswa, {
+            create: false,
+            sortField: {
+                field: "text",
+                direction: "asc"
+            },
+            placeholder: "-- Pilih Siswa --",
+            allowEmptyOption: true,
+            // Penting: Hilangkan required bawaan browser di input pencarian Tom Select
+            // biar nggak muncul tooltip "Fill out this field" yang nyangkut
+            onInitialize: function() {
+                this.control_input.removeAttribute('required');
+            }
+        });
+
+        // Event listener for Tom Select
+        tomSelectSiswa.on('change', function(value) {
+            if (value) {
+                // Cari option yang sesuai berdasarkan value (ID Siswa)
+                // Ini lebih akurat daripada pakai selectedIndex
+                const selectedOption = selectSiswa.querySelector(`option[value="${value}"]`);
+                
+                if (selectedOption) {
+                    const nama = selectedOption.getAttribute('data-nama');
+                    const nisn = selectedOption.getAttribute('data-nisn');
+                    const kelas = selectedOption.getAttribute('data-kelas');
+                    const jk = selectedOption.getAttribute('data-jk');
+                    
+                    // Update info display
+                    document.getElementById('info-nama').textContent = nama || '-';
+                    document.getElementById('info-nisn').textContent = nisn || '-';
+                    document.getElementById('info-kelas').textContent = kelas || '-';
+                    document.getElementById('info-jk').textContent = jk || '-';
+                    
+                    // Show info card
+                    siswaInfo.style.display = 'block';
+                }
+            } else {
+                // Hide info card if no selection
+                siswaInfo.style.display = 'none';
+            }
+        });
+    }
+    
     // Book Dropdown Functionality
     const gantiBukuBtn = document.getElementById('gantiBukuBtn');
     const bookDropdown = document.getElementById('bookDropdown');

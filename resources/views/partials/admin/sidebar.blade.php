@@ -19,6 +19,11 @@
             <i class="fas fa-hand-holding"></i> Peminjaman
         </a></li>
 
+        <li><a href="{{ route('admin.siswa') }}"
+            class="dashboard-nav-link {{ request()->is('admin/siswa*') ? 'active' : '' }}">
+            <i class="fas fa-user-graduate"></i> Manajemen Siswa
+        </a></li>
+
         <li><a href="{{ route('admin.pengunjung') }}"
             class="dashboard-nav-link {{ request()->is('admin/pengunjung*') ? 'active' : '' }}">
             <i class="fas fa-users"></i> Data Pengunjung

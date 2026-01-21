@@ -1,59 +1,232 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📚 Taman Baca - Sistem Manajemen Perpustakaan
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola perpustakaan atau taman baca dengan fitur peminjaman buku, pencatatan pengunjung, dan manajemen koleksi buku.
 
-## About Laravel
+## ✨ Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🌐 Halaman Publik
+- **Beranda** - Tampilan utama website taman baca
+- **Koleksi Buku** - Katalog buku yang tersedia untuk dipinjam
+- **Peminjaman** - Form pengajuan peminjaman buku
+- **Pengunjung** - Registrasi kunjungan ke taman baca
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🔐 Panel Admin
+- **Dashboard** - Statistik dan overview sistem
+- **Manajemen Buku** - CRUD (Create, Read, Update, Delete) data buku
+- **Manajemen Peminjaman** - Kelola peminjaman, pengembalian, dan denda
+- **Manajemen Pengunjung** - Kelola data pengunjung taman baca
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 💰 Sistem Denda
+- Perhitungan denda otomatis untuk keterlambatan pengembalian
+- Pembayaran denda
+- Riwayat pembayaran denda
 
-## Learning Laravel
+## 🛠️ Teknologi yang Digunakan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Framework**: Laravel 12
+- **PHP**: ^8.2
+- **Database**: SQLite (default) / MySQL / PostgreSQL
+- **Frontend**: 
+  - Vite ^7.0.7
+  - TailwindCSS ^4.0.0
+  - Axios ^1.11.0
+- **Queue**: Database
+- **Cache**: Database
+- **Session**: Database
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📋 Persyaratan Sistem
 
-## Laravel Sponsors
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- SQLite / MySQL / PostgreSQL (opsional)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Instalasi
 
-### Premium Partners
+### 1. Clone Repository
+```bash
+git clone <repository-url>
+cd taman_baca
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. Install Dependencies
+```bash
+composer install
+npm install
+```
 
-## Contributing
+### 3. Konfigurasi Environment
+```bash
+# Copy file .env.example ke .env
+copy .env.example .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Generate application key
+php artisan key:generate
+```
 
-## Code of Conduct
+### 4. Konfigurasi Database
+Edit file `.env` sesuai kebutuhan:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Untuk SQLite (Default):**
+```env
+DB_CONNECTION=sqlite
+```
 
-## Security Vulnerabilities
+**Untuk MySQL:**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=taman_baca
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Migrasi Database
+```bash
+# Buat file database SQLite (jika menggunakan SQLite)
+type nul > database\database.sqlite
 
-## License
+# Jalankan migrasi
+php artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. Build Assets
+```bash
+npm run build
+```
+
+## 🎯 Menjalankan Aplikasi
+
+### Mode Development (Recommended)
+Jalankan semua service sekaligus (server, queue, logs, vite):
+```bash
+composer dev
+```
+
+Atau jalankan secara terpisah:
+
+**Terminal 1 - Laravel Server:**
+```bash
+php artisan serve
+```
+
+**Terminal 2 - Queue Worker:**
+```bash
+php artisan queue:listen --tries=1
+```
+
+**Terminal 3 - Logs:**
+```bash
+php artisan pail
+```
+
+**Terminal 4 - Vite Dev Server:**
+```bash
+npm run dev
+```
+
+### Mode Production
+```bash
+npm run build
+php artisan serve
+```
+
+Aplikasi akan berjalan di: `http://localhost:8000`
+
+## 👤 Akun Default
+
+Setelah instalasi, Anda perlu membuat akun admin secara manual atau melalui seeder.
+
+## 📁 Struktur Project
+
+```
+taman_baca/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── admin/          # Controller untuk admin panel
+│   │       │   ├── DashboardController.php
+│   │       │   ├── BukuController.php
+│   │       │   ├── PeminjamanController.php
+│   │       │   └── PengunjungController.php
+│   │       ├── front/          # Controller untuk halaman publik
+│   │       │   ├── HomeController.php
+│   │       │   ├── KoleksiController.php
+│   │       │   ├── PeminjamanController.php
+│   │       │   └── PengunjungController.php
+│   │       └── LoginController.php
+│   ├── Models/
+│   │   ├── Admin.php
+│   │   ├── Buku.php
+│   │   ├── Kategori.php
+│   │   ├── Peminjaman.php
+│   │   ├── Pengunjung.php
+│   │   ├── RiwayatDenda.php
+│   │   └── StatistikBuku.php
+│   └── Providers/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   ├── web.php              # Routing aplikasi
+│   └── console.php
+└── storage/
+```
+
+## 🔗 Routing
+
+### Halaman Publik
+- `GET /` - Beranda
+- `GET /koleksi` - Katalog buku
+- `GET /peminjaman` - Form peminjaman
+- `POST /peminjaman` - Submit peminjaman
+- `GET /pengunjung` - Form pengunjung
+- `POST /pengunjung` - Submit pengunjung
+- `GET /login` - Halaman login
+- `POST /login` - Proses login
+- `POST /logout` - Logout
+
+### Panel Admin (Memerlukan Autentikasi)
+- `GET /admin` - Dashboard admin
+- `GET /admin/buku` - Daftar buku
+- `POST /admin/buku` - Tambah buku
+- `PUT /admin/buku/{id}` - Update buku
+- `DELETE /admin/buku/{id}` - Hapus buku
+- `GET /admin/peminjaman` - Daftar peminjaman
+- `GET /admin/peminjaman/kembalikan/{id}` - Kembalikan buku
+- `GET /admin/peminjaman/pelunasan-dan-kembalikan/{id}` - Pelunasan & kembalikan
+- `POST /admin/peminjaman/bayar-denda/{id}` - Bayar denda
+- `DELETE /admin/peminjaman/hapus/{id}` - Hapus peminjaman
+- `GET /admin/pengunjung` - Daftar pengunjung
+- `DELETE /admin/pengunjung/{id}` - Hapus pengunjung
+
+## 🧪 Testing
+
+```bash
+composer test
+```
+
+## 📝 Catatan Pengembangan
+
+- Aplikasi menggunakan **SQLite** sebagai database default untuk kemudahan development
+- Queue dan cache menggunakan **database driver**
+- Session disimpan di **database** dengan lifetime 120 menit
+- Mail driver menggunakan **log** untuk development
+
+## 📄 Lisensi
+
+Project ini menggunakan lisensi MIT.
+
+## 📞 Kontak & Support
+
+Jika ada pertanyaan atau butuh bantuan, silakan buat issue di repository ini.
+
+---
+
+**Dibuat dengan ❤️ menggunakan Laravel**

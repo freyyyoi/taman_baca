@@ -14,6 +14,7 @@ class Peminjaman extends Model
         'no_telp',
         'alamat',
         'jenis_kelamin',
+        'id_siswa',
         'id_buku',
         'tanggal_pinjam',
         'batas_pengembalian',
@@ -23,5 +24,10 @@ class Peminjaman extends Model
     public function buku()
     {
         return $this->belongsTo(Buku::class, 'id_buku', 'id_buku');
+    }
+
+    public function siswa()
+    {
+        return $this->belongsTo(Siswa::class, 'id_siswa', 'id_siswa');
     }
 }

@@ -39,11 +39,14 @@ class PeminjamanController extends Controller
 
         $query = DB::table('peminjaman as p')
             ->join('buku as b', 'p.id_buku', '=', 'b.id_buku')
+            ->leftJoin('siswa as s', 'p.id_siswa', '=', 's.id_siswa')
             ->select(
                 'p.*',
                 'b.judul',
                 'b.penulis',
                 'b.cover',
+                's.nama as nama_siswa',
+                's.nisn',
                 DB::raw("CASE WHEN p.status='Dipinjam' AND CURDATE()>p.batas_pengembalian
                     THEN DATEDIFF(CURDATE(),p.batas_pengembalian)*2000
                     ELSE p.total_denda END as total_denda_terkini"),

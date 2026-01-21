@@ -4,6 +4,8 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/css/peminjaman.css') }}">
+    {{-- Tom Select for Searchable Dropdown --}}
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
 @endpush
 
 @section('navbar') {{-- tes --}}
@@ -64,44 +66,110 @@
                             <i class="fas fa-user me-2"></i>Data Peminjam
                         </h4>
 
-                        <div class="mb-3">
-                            <label class="form-label required">Nama Lengkap</label>
-                            <input type="text" class="form-control" name="nama_user"
-                                value="{{ old('nama_user') }}"
-                                placeholder="Masukkan nama lengkap" required>
+                        {{-- Mode Selector --}}
+                        <div class="mb-4">
+                            <label class="form-label required">Tipe Peminjam</label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="tipe_peminjam" id="tipe_tamu" value="tamu" 
+                                    {{ old('tipe_peminjam', 'tamu') == 'tamu' ? 'checked' : '' }}>
+                                <label class="btn btn-outline-primary" for="tipe_tamu">
+                                    <i class="fas fa-user-friends me-2"></i>Tamu
+                                </label>
+
+                                <input type="radio" class="btn-check" name="tipe_peminjam" id="tipe_siswa" value="siswa"
+                                    {{ old('tipe_peminjam') == 'siswa' ? 'checked' : '' }}>
+                                <label class="btn btn-outline-success" for="tipe_siswa">
+                                    <i class="fas fa-user-graduate me-2"></i>Siswa
+                                </label>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label required">Nomor Telepon</label>
-                            <input type="tel" class="form-control input-number" name="no_telp"
-                                value="{{ old('no_telp') }}"
-                                placeholder="Contoh: 081234567890"
-                                pattern="[0-9]*" inputmode="numeric" minlength="10" maxlength="15"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                required>
-                            <small class="text-muted">Hanya angka, 10-15 digit</small>
-                        </div>
+                        {{-- Form untuk Siswa --}}
+                        <div id="form-siswa" style="display: {{ old('tipe_peminjam') == 'siswa' ? 'block' : 'none' }};">
+                            <div class="mb-3">
+                                <label class="form-label required">Pilih Siswa</label>
+                                <select class="form-select" name="id_siswa" id="select_siswa">
+                                    <option value="">-- Pilih Siswa --</option>
+                                    @foreach($siswaList ?? [] as $siswa)
+                                        <option value="{{ $siswa->id_siswa }}" 
+                                            data-nama="{{ $siswa->nama }}"
+                                            data-nisn="{{ $siswa->nisn }}"
+                                            data-kelas="{{ optional($siswa->kelas)->nama_kelas ?? '-' }}"
+                                            data-telp="{{ $siswa->no_telp ?? '-' }}"
+                                            data-alamat="{{ $siswa->alamat ?? '-' }}"
+                                            data-jk="{{ $siswa->jk }}"
+                                            {{ old('id_siswa') == $siswa->id_siswa ? 'selected' : '' }}>
+                                            {{ $siswa->nama }} - {{ $siswa->nisn }} ({{ optional($siswa->kelas)->nama_kelas ?? 'Tanpa Kelas' }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">Pilih siswa yang terdaftar</small>
+                            </div>
 
-                        <div class="mb-3">
-                            <label class="form-label required">Alamat Lengkap</label>
-                            <textarea class="form-control" name="alamat" rows="3"
-                                placeholder="Masukkan alamat lengkap" required>{{ old('alamat') }}</textarea>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label required">Jenis Kelamin</label>
-                            <div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="jenis_kelamin"
-                                        value="Laki-laki" id="laki"
-                                        {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : '' }} required>
-                                    <label class="form-check-label" for="laki">Laki-laki</label>
+                            {{-- Info Siswa yang dipilih --}}
+                            <div id="siswa-info" class="alert alert-info" style="display: none;">
+                                <h6 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Informasi Siswa</h6>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-muted">Nama:</small>
+                                        <div id="info-nama" class="fw-bold">-</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-muted">NISN:</small>
+                                        <div id="info-nisn" class="fw-bold">-</div>
+                                    </div>
+                                    <div class="col-6 mt-2">
+                                        <small class="text-muted">Kelas:</small>
+                                        <div id="info-kelas" class="fw-bold">-</div>
+                                    </div>
+                                    <div class="col-6 mt-2">
+                                        <small class="text-muted">Jenis Kelamin:</small>
+                                        <div id="info-jk" class="fw-bold">-</div>
+                                    </div>
                                 </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="jenis_kelamin"
-                                        value="Perempuan" id="perempuan"
-                                        {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : '' }} required>
-                                    <label class="form-check-label" for="perempuan">Perempuan</label>
+                            </div>
+                        </div>
+
+                        {{-- Form untuk Tamu --}}
+                        <div id="form-tamu" style="display: {{ old('tipe_peminjam', 'tamu') == 'tamu' ? 'block' : 'none' }};">
+                            <div class="mb-3">
+                                <label class="form-label required">Nama Lengkap</label>
+                                <input type="text" class="form-control" name="nama_user" id="input_nama"
+                                    value="{{ old('nama_user') }}"
+                                    placeholder="Masukkan nama lengkap">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label required">Nomor Telepon</label>
+                                <input type="tel" class="form-control input-number" name="no_telp" id="input_telp"
+                                    value="{{ old('no_telp') }}"
+                                    placeholder="Contoh: 081234567890"
+                                    pattern="[0-9]*" inputmode="numeric" minlength="10" maxlength="15"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                <small class="text-muted">Hanya angka, 10-15 digit</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label required">Alamat Lengkap</label>
+                                <textarea class="form-control" name="alamat" id="input_alamat" rows="3"
+                                    placeholder="Masukkan alamat lengkap">{{ old('alamat') }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label required">Jenis Kelamin</label>
+                                <div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="jenis_kelamin"
+                                            value="Laki-laki" id="laki"
+                                            {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="laki">Laki-laki</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="jenis_kelamin"
+                                            value="Perempuan" id="perempuan"
+                                            {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="perempuan">Perempuan</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -259,5 +327,6 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 <script src="{{ asset('js/peminjaman.js') }}"></script>
 @endpush

@@ -39,4 +39,12 @@ Route::middleware(['admin'])->group(function () {
 
     Route::get('/admin/pengunjung', [PengunjungControllerAdmin::class, 'index'])->name('admin.pengunjung');
     Route::delete('/admin/pengunjung/{id}', [PengunjungControllerAdmin::class, 'destroy'])->name('pengunjung.delete');
+
+    // Manajemen Siswa
+    Route::get('/admin/siswa', [\App\Http\Controllers\admin\SiswaController::class, 'index'])->name('admin.siswa');
+    Route::post('/admin/siswa', [\App\Http\Controllers\admin\SiswaController::class, 'store'])->name('siswa.store');
+    Route::put('/admin/siswa/{id}', [\App\Http\Controllers\admin\SiswaController::class, 'update'])->name('siswa.update');
+    Route::delete('/admin/siswa/{id}', [\App\Http\Controllers\admin\SiswaController::class, 'destroy'])->name('siswa.delete');
+    Route::post('/admin/siswa/import', [\App\Http\Controllers\admin\SiswaController::class, 'import'])->name('siswa.import');
+    Route::get('/admin/siswa/download-template', [\App\Http\Controllers\admin\SiswaController::class, 'downloadTemplate'])->name('siswa.download_template');
 });
